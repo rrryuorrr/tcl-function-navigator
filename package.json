@@ -1,0 +1,89 @@
+{
+  "name": "tcl-function-navigator",
+  "displayName": "Tcl Function Navigator",
+  "description": "Tclファイル内のproc定義を一覧表示し、選択したコードへ素早く移動します。",
+  "version": "0.0.1",
+  "publisher": "rrryuorrr",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:tcl",
+    "onView:tclFunctionNavigator"
+  ],
+  "main": "./out/src/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rrryuorrr/tcl-function-navigator.git"
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "tclFunctionNavigator",
+          "name": "Tcl Proc 一覧"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "tclFunctionNavigator.refresh",
+        "title": "Tcl Function Navigator: 一覧を更新",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "tclFunctionNavigator.revealSymbol",
+        "title": "Tcl Function Navigator: procへ移動"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "tclFunctionNavigator.refresh",
+          "when": "view == tclFunctionNavigator",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Tcl Function Navigator",
+      "properties": {
+        "tclFunctionNavigator.extraFileExtensions": {
+          "type": "array",
+          "default": [
+            ".sdc",
+            ".xdc",
+            ".do",
+            ".cmd"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Tclとして解析する追加拡張子。"
+        },
+        "tclFunctionNavigator.refreshDebounceMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 0,
+          "description": "編集中の自動更新までの待ち時間（ミリ秒）。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/tclParser.test.js",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.6.2",
+    "typescript": "^5.9.0"
+  }
+}
